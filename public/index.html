@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dff3ff"><link rel="manifest" href="./manifest.json"><title>Study Space</title>
+<style>
+:root{--blue:#39aaf4;--deep:#167bd0;--sky:#e8f7ff;--ink:#17324d;--muted:#6f8aa3;--line:#d9efff;--pink:#ff8eb6;--mint:#9ce8d0;--yellow:#ffe08a;--lilac:#d8c5ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e8f7ff,#f7fcff 45%,#eef8ff);font-family:system-ui,-apple-system,"Noto Sans SC",sans-serif;color:var(--ink);padding-bottom:86px}
+header{padding:22px 18px 14px;background:linear-gradient(135deg,#bfeaff,#e8f7ff 65%,#fff);border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+header:after{content:"☁️  ✦     ☁️";position:absolute;right:12px;top:12px;font-size:26px;opacity:.75}
+.brand{font-size:29px;font-weight:900;letter-spacing:-1px;color:#167bd0;text-shadow:0 2px #fff}.tag{font-size:13px;color:#4b7798;margin-top:3px}.datepill{margin-top:16px;background:#ffffffd9;border:1px solid white;border-radius:17px;padding:12px 14px;font-weight:700;box-shadow:0 5px 18px #72bce522}
+main{padding:16px;max-width:720px;margin:auto}.screen{display:none}.screen.active{display:block}.sectiontitle{font-size:18px;font-weight:850;margin:8px 2px 12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{border:1px solid #fff;border-radius:22px;padding:17px 14px;min-height:104px;box-shadow:0 7px 18px #4c9ac51a;display:flex;flex-direction:column;gap:8px;font-weight:800}.tile span:first-child{font-size:29px}.tile:nth-child(1){background:#d8f1ff}.tile:nth-child(2){background:#dff4ff}.tile:nth-child(3){background:#e9f8ff}.tile:nth-child(4){background:#fff2d5}
+.card{background:#fff;border:1px solid #e7f5ff;border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 6px 18px #4c9ac51a}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:14px;background:var(--blue);color:white;padding:11px 15px;font-weight:800;font-size:14px;box-shadow:0 4px 10px #39aaf433}.btn.ghost{background:#eef8ff;color:#167bd0;box-shadow:none;border:1px solid #d9efff}.btn.small{padding:7px 10px;font-size:12px}.event{border-left:6px solid var(--c);background:linear-gradient(90deg,var(--bg),white 75%);padding:11px 12px;border-radius:14px;margin:8px 0;display:flex;gap:10px;align-items:center}.event .ico{font-size:21px}.event .name{font-weight:800}.event .time{margin-left:auto;font-size:12px;color:#56738d;white-space:nowrap}
+.days{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.day{min-width:48px;border:1px solid #d9efff;background:white;border-radius:14px;padding:9px 7px;text-align:center;font-size:12px;font-weight:800}.day.active{background:#39aaf4;color:white;border-color:#39aaf4}
+input,select,textarea{width:100%;border:1px solid #d9eefa;border-radius:12px;padding:11px;background:#fbfdff;color:var(--ink);font:inherit;margin:5px 0 12px}label{font-size:13px;font-weight:800;color:#54748e}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.colors,.icons{display:flex;flex-wrap:wrap;gap:9px;margin:7px 0 14px}.swatch{width:31px;height:31px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #cbddea}.swatch.sel{box-shadow:0 0 0 3px #258edb}.iconpick{border:1px solid #e0f0fa;background:#f4fbff;border-radius:13px;padding:8px 10px;font-size:21px}.iconpick.sel{background:#dff3ff;border:2px solid #39aaf4}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #d9efff;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:none;color:#7791a8;font-weight:750;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}nav button b{font-size:21px}nav button.active{color:#167bd0}
+.task{display:flex;align-items:center;gap:9px;padding:12px 3px;border-bottom:1px solid #edf5fa}.task:last-child{border:0}.task input{width:auto;margin:0}.task .edit{margin-left:auto;border:0;background:#edf8ff;border-radius:9px;padding:7px}
+.timer{font-size:54px;font-weight:900;color:#167bd0;text-align:center;padding:25px 0 10px}.circle{width:230px;height:230px;border:12px solid #b9e7ff;border-top-color:#39aaf4;border-radius:50%;margin:18px auto;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(#fff,#f0faff)}
+ .weekday-card{background:#fff;border:1px solid #e3f3ff;border-radius:19px;margin:11px 0;overflow:hidden;box-shadow:0 6px 16px #4c9ac51a}.weekday-head{padding:10px 14px;font-weight:850;display:flex;justify-content:space-between;align-items:center}.weekday-body{padding:5px 12px 10px}.weekday-empty{padding:13px;color:#91a7b8;font-size:13px}.monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:15px}.monthdow{text-align:center;color:#6f8aa3;font-weight:800;font-size:12px;padding:7px 0}.monthday{border:0;background:#f6fbff;border-radius:12px;min-height:48px;padding:5px 2px;color:#24445e;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.monthday.out{opacity:.35}.monthday.today{outline:2px solid #9bdcff}.monthday.selected{background:#39aaf4;color:white}.dots{display:flex;gap:3px;height:5px}.dots i{width:5px;height:5px;border-radius:50%;background:#ff9cbd}.monthday.selected .dots i{background:white}
+@media(min-width:650px){main{padding:24px}.tiles{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="brand">☁️ Study Space</div><div class="tag">学习，让梦想更近一步 ✦</div><div class="datepill" id="todayline">📅 今天，安排好每一步！</div></header>
+
+<section id="cloudPanel" style="max-width:720px;margin:14px auto 0;padding:0 16px">
+ <div class="card" style="border:1px solid #cdeaff">
+  <div class="row between"><b>☁️ Study Space 云端共享</b><span id="cloudStatus" class="muted">尚未登入</span></div>
+  <div id="authFields" style="margin-top:10px">
+   <label>Email</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="输入 Email">
+   <label style="margin-top:8px">密码</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="至少 8 个字符">
+   <div class="row" style="margin-top:10px;flex-wrap:wrap">
+    <button class="btn" onclick="cloudAuth('register')">注册账号</button>
+    <button class="btn ghost" onclick="cloudAuth('login')">登入</button>
+   </div>
+  </div>
+  <div id="cloudActions" style="display:none;margin-top:10px">
+   <div class="muted" id="cloudWho"></div>
+   <div class="row" style="margin-top:9px;flex-wrap:wrap">
+    <button class="btn" onclick="cloudCreateSpace()">建立共享空间</button>
+    <button class="btn ghost" onclick="cloudJoinSpace()">输入邀请码</button>
+    <button class="btn ghost" onclick="cloudInvite()">生成邀请码</button>
+    <button class="btn ghost" onclick="cloudLogout()">登出</button>
+   </div>
+   <div class="muted" id="cloudSpace" style="margin-top:8px"></div>
+  </div>
+  <div class="muted" style="margin-top:8px">登入后，活动、作业和比赛倒数会同步给同一共享空间的成员。</div>
+ </div>
+</section>
+
+<main>
+<section id="home" class="screen active">
+<div class="tiles">
+<div class="tile" onclick="show('timetable')"><span>🗓️</span>每周时间表</div><div class="tile" onclick="show('homework')"><span>📚</span>作业管理</div>
+<div class="tile" onclick="show('calendar')"><span>🌈</span>日历活动</div><div class="tile" onclick="show('countdown')"><span>🏆</span>考试／比赛倒数</div>
+</div>
+<div class="sectiontitle">🏆 下一场比赛／考试</div><div id="nextcountdown" class="card"></div><div class="sectiontitle">⭐ 即将进行的活动</div><div id="upcoming" class="card"></div>
+<div class="card row between"><div><b>⏱️ 专注一下吧！</b><div class="muted">打开专注计时器，开始学习</div></div><button class="btn" onclick="show('focus')">开始专注</button></div>
+</section>
+<section id="timetable" class="screen"><div class="row between"><div class="sectiontitle">🗓️ 每周时间表</div><button class="btn" onclick="openEvent()">＋ 添加活动</button></div><div class="row between" style="margin:0 0 10px"><button class="btn ghost small" onclick="shiftWeek(-7)">‹ 上一周</button><b id="weekrange" class="muted"></b><button class="btn ghost small" onclick="shiftWeek(7)">下一周 ›</button></div><div id="weekevents"></div></section>
+<section id="homework" class="screen"><div class="row between"><div class="sectiontitle">📚 作业管理</div><button class="btn" onclick="addTask()">＋ 添加作业</button></div><div class="card" id="tasks"></div></section>
+<section id="calendar" class="screen"><div class="sectiontitle">🌈 日历</div><div class="card"><div class="row between"><button class="btn ghost small" onclick="shiftMonth(-1)">‹</button><b id="monthtitle"></b><button class="btn ghost small" onclick="shiftMonth(1)">›</button></div><div class="monthgrid" id="monthgrid"></div></div><div class="card"><div class="row between"><b id="selecteddate"></b><button class="btn small" onclick="openEvent(calendarSelected)">＋ 添加活动</button></div><div id="calitems"></div></div></section>
+<section id="countdown" class="screen"><div class="row between"><div class="sectiontitle">🏆 倒数日</div><button class="btn" onclick="addCountdown()">＋ 添加</button></div><div id="countdowns"></div></section>
+<section id="focus" class="screen"><div class="sectiontitle">⏱️ 专注计时器</div><div class="card"><div class="circle"><div class="timer" id="timer">25:00</div><b>专注学习中 ✨</b></div><div class="formgrid"><div><label>专注分钟</label><input id="focusmins" type="number" min="1" value="25"></div><div><label>休息分钟</label><input id="breakmins" type="number" min="1" value="5"></div></div><div class="row"><button class="btn" onclick="startTimer()">开始</button><button class="btn ghost" onclick="pauseTimer()">暂停</button><button class="btn ghost" onclick="resetTimer()">重设</button></div></div></section>
+<section id="editor" class="screen"><div class="row between"><div class="sectiontitle">✏️ 添加／编辑活动</div><button class="btn ghost" onclick="show('timetable')">关闭</button></div><div class="card">
+<label>活动名称</label><input id="evname" placeholder="例如：数学课">
+<label>选择图标</label><div class="icons" id="iconchoices"></div>
+<label>选择颜色</label><div class="colors" id="colorchoices"></div>
+<div class="formgrid"><div><label>开始日期</label><input type="date" id="evdate"></div><div><label>结束日期</label><input type="date" id="evenddate"></div><div><label>星期重复</label><select id="repeat"><option value="none">不重复</option><option value="weekly">每周重复</option></select></div><div><label>开始时间</label><input type="time" id="evstart" value="08:00"></div><div><label>结束时间</label><input type="time" id="evend" value="09:00"></div></div>
+<label>备注（可选）</label><textarea id="evnote" rows="2" placeholder="例如：记得带课本"></textarea>
+<div class="row"><button class="btn" onclick="saveEvent()">保存活动</button><button class="btn ghost" onclick="deleteEvent()">删除</button></div></div></section>
+</main>
+<nav><button class="active" data-screen="home" onclick="show('home')"><b>⌂</b>首页</button><button data-screen="timetable" onclick="show('timetable')"><b>▦</b>时间表</button><button data-screen="homework" onclick="show('homework')"><b>☑</b>作业</button><button data-screen="calendar" onclick="show('calendar')"><b>▣</b>日历</button><button data-screen="countdown" onclick="show('countdown')"><b>☆</b>更多</button></nav>
+<script>
+const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10);
+$('todayline').textContent='📅 '+new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})+'  ✨';
+let events=JSON.parse(localStorage.events||'[]'),tasks=JSON.parse(localStorage.tasks||'[]'),counts=JSON.parse(localStorage.counts||'[]'),editId=null,chosenIcon='📘',chosenColor='#8bd3ff',selectedDay=today,weekAnchor=new Date(today+'T12:00:00'),calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),calendarSelected=today,timerSec=1500,timerHandle=null;
+const icons=['📘','🧪','🎨','🎵','🏆','⭐','🎁','✈️','🍴','💻','⚽','📷','🧮','📝','🌟','🎤'];
+const colors=['#8bd3ff','#a8e6cf','#ffe08a','#d8c5ff','#ffb3c6','#ffbd7a','#9be3e0','#b8c7ff'];
+function persist(){
+ localStorage.events=JSON.stringify(events);localStorage.tasks=JSON.stringify(tasks);localStorage.counts=JSON.stringify(counts);
+ if(window.cloudPushTimer) clearTimeout(window.cloudPushTimer);
+ if(window.cloudToken && window.cloudSpaceId) window.cloudPushTimer=setTimeout(cloudPush,700);
+}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));render()}
+function dateLabel(d){return new Date(d+'T12:00:00').toLocaleDateString('zh-CN',{month:'numeric',day:'numeric',weekday:'long'})}
+function eventHTML(e){return `<div class="event" style="--c:${e.color};--bg:${e.color}33" onclick="editEvent('${e.id}')"><span class="ico">${e.icon}</span><div><div class="name">${e.name}</div><div class="muted">${e.note||''}</div><div class="muted">${e.date}${(e.endDate&&e.endDate!==e.date)?' 至 '+e.endDate:''}</div></div><div class="time">${e.start}–${e.end}</div></div>`}
+function dateISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function sameDay(a,b){return a===b}
+function eventsForDate(d){return events.filter(e=>{const end=e.endDate||e.date;return (d>=e.date&&d<=end)||(e.repeat==='weekly'&&new Date(e.date+'T12:00:00').getDay()===new Date(d+'T12:00:00').getDay())}).sort((a,b)=>a.start.localeCompare(b.start))}
+function render(){
+ let monday=new Date(weekAnchor);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+ let sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
+ $('weekrange').textContent=(monday.getMonth()+1)+'/'+monday.getDate()+' – '+(sunday.getMonth()+1)+'/'+sunday.getDate();
+ let dayNames=['星期一','星期二','星期三','星期四','星期五','星期六','星期日'];
+ let dayColors=['#d8f1ff','#e4edff','#dff8ef','#fff1cb','#ffe4ef','#e8e0ff','#dff5ff'];
+ $('weekevents').innerHTML=Array.from({length:7},(_,i)=>{
+   let d=new Date(monday);d.setDate(monday.getDate()+i);let iso=dateISO(d),list=eventsForDate(iso);
+   return `<div class="weekday-card"><div class="weekday-head" style="background:${dayColors[i]}"><span>${dayNames[i]}　${d.getMonth()+1}月${d.getDate()}日</span><button class="btn small" onclick="openEvent('${iso}')">＋</button></div><div class="weekday-body">${list.length?list.map(eventHTML).join(''):'<div class="weekday-empty">这一天还没有活动</div>'}</div></div>`;
+ }).join('');
+ let next=counts.filter(c=>(c.endDate||c.date)>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];$('nextcountdown').innerHTML=next?(()=>{let days=Math.max(0,Math.ceil((new Date(next.date+'T00:00:00')-new Date(today+'T00:00:00'))/86400000));return `<div class="row between"><div><div style="font-size:18px;font-weight:900">${next.icon} ${next.name}</div><div class="muted">${next.date}${(next.endDate||next.date)!==next.date?' 至 '+next.endDate:''}</div></div><div style="font-size:25px;font-weight:950;color:#167bd0">${days===0?'今天':days+'天'}</div></div>`})():'<div class="muted">添加比赛或考试，首页就会自动显示最近的倒数。</div>';
+ $('upcoming').innerHTML=events.filter(e=>e.date>=today).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,3).map(e=>`<div class="event" style="--c:${e.color};--bg:${e.color}22"><span class="ico">${e.icon}</span><div><b>${e.name}</b><div class="muted">${dateLabel(e.date)} · ${e.start}</div></div></div>`).join('')||'<div class="muted">还没有活动，添加你的第一个计划吧！</div>';
+ $('tasks').innerHTML=tasks.map((t,i)=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="tasks[${i}].done=this.checked;persist();render()"><div><b>${t.name}</b><div class="muted">${t.subject||'未分类'} · ${t.due||'未设期限'}</div></div><button class="edit" onclick="editTask(${i})">✏️</button></div>`).join('')||'<div class="muted">还没有作业，点击添加作业开始记录。</div>';
+ renderCalendar();
+ $('countdowns').innerHTML=counts.map((c,i)=>{let end=c.endDate||c.date,days=Math.ceil((new Date(c.date+'T00:00:00')-new Date(today+'T00:00:00'))/86400000);return `<div class="card row between"><div style="flex:1"><b>${c.icon} ${c.name}</b><div class="muted">${c.date}${end!==c.date?' 至 '+end:''}</div><div class="muted">${days>0?'还有 '+days+' 天':days===0?'就是今天！':'已结束'}</div></div><button class="edit" onclick="editCountdown(${i})">✏️</button><button class="edit" onclick="counts.splice(${i},1);persist();render()">✕</button></div>`}).join('')||'<div class="card muted">添加考试、比赛或重要日子。</div>';
+}
+function renderCalendar(){
+ const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();
+ $('monthtitle').textContent=y+'年'+(m+1)+'月';
+ $('selecteddate').textContent=dateLabel(calendarSelected);
+ const first=new Date(y,m,1),offset=(first.getDay()+6)%7;
+ const gridStart=new Date(y,m,1-offset);
+ let html=['一','二','三','四','五','六','日'].map(x=>`<div class="monthdow">${x}</div>`).join('');
+ for(let i=0;i<42;i++){
+   let d=new Date(gridStart);d.setDate(gridStart.getDate()+i);let iso=dateISO(d),has=eventsForDate(iso).length>0;
+   html+=`<button class="monthday ${d.getMonth()!==m?'out':''} ${iso===today?'today':''} ${iso===calendarSelected?'selected':''}" onclick="calendarSelected='${iso}';renderCalendar()">${d.getDate()}<span class="dots">${has?'<i></i>':''}</span></button>`;
+ }
+ $('monthgrid').innerHTML=html;
+ let items=eventsForDate(calendarSelected);
+ $('calitems').innerHTML=items.length?items.map(eventHTML).join(''):'<div class="muted" style="padding:12px 2px">这一天还没有活动。</div>';
+}
+function shiftWeek(n){weekAnchor.setDate(weekAnchor.getDate()+n);render()}
+function shiftMonth(n){calendarMonth.setMonth(calendarMonth.getMonth()+n);renderCalendar()}
+function openEvent(date=today){editId=null;$('evname').value='';$('evdate').value=date;$('evenddate').value=date;$('evstart').value='08:00';$('evend').value='09:00';$('evnote').value='';$('repeat').value='none';chosenIcon='📘';chosenColor=colors[0];drawChoices();show('editor')}
+function editEvent(id){let e=events.find(x=>x.id===id);if(!e)return;editId=id;$('evname').value=e.name;$('evdate').value=e.date;$('evenddate').value=e.endDate||e.date;$('evstart').value=e.start;$('evend').value=e.end;$('evnote').value=e.note||'';$('repeat').value=e.repeat;chosenIcon=e.icon;chosenColor=e.color;drawChoices();show('editor')}
+function drawChoices(){$('iconchoices').innerHTML=icons.map(x=>`<button class="iconpick ${x===chosenIcon?'sel':''}" onclick="chosenIcon='${x}';drawChoices()">${x}</button>`).join('');$('colorchoices').innerHTML=colors.map(x=>`<button class="swatch ${x===chosenColor?'sel':''}" style="background:${x}" onclick="chosenColor='${x}';drawChoices()"></button>`).join('')}
+function saveEvent(){if(!$('evname').value.trim()||!$('evdate').value||!$('evenddate').value){alert('请填写活动名称和日期');return}if($('evenddate').value<$('evdate').value){alert('结束日期不能早于开始日期');return}let e={id:editId||Date.now().toString(),name:$('evname').value.trim(),date:$('evdate').value,endDate:$('evenddate').value,start:$('evstart').value,end:$('evend').value,note:$('evnote').value,repeat:$('repeat').value,icon:chosenIcon,color:chosenColor};if(editId)events=events.map(x=>x.id===editId?e:x);else events.push(e);persist();selectedDay=e.date;show('timetable')}
+function deleteEvent(){if(editId&&confirm('确定删除这个活动吗？')){events=events.filter(x=>x.id!==editId);persist();show('timetable')}}
+function addTask(){let name=prompt('作业名称？');if(!name)return;let subject=prompt('科目？例如：华文、英文、数学')||'未分类';let due=prompt('截止日期（YYYY-MM-DD，可留空）')||'';tasks.push({name,subject,due,done:false});persist();render()}
+function editTask(i){let n=prompt('修改作业名称',tasks[i].name);if(n!==null){tasks[i].name=n;persist();render()}}
+function addCountdown(){let name=prompt('比赛或考试名称？');if(!name)return;let date=prompt('开始日期（YYYY-MM-DD）');if(!date)return;let endDate=prompt('结束日期（YYYY-MM-DD；单日活动请填相同日期）',date)||date;if(endDate<date){alert('结束日期不能早于开始日期');return}counts.push({name,date,endDate,icon:'🏆'});persist();render()}
+function editCountdown(i){let c=counts[i],name=prompt('修改名称',c.name);if(name===null)return;let date=prompt('开始日期（YYYY-MM-DD）',c.date);if(!date)return;let endDate=prompt('结束日期（YYYY-MM-DD）',c.endDate||c.date)||date;if(endDate<date){alert('结束日期不能早于开始日期');return}counts[i]={...c,name,date,endDate};persist();render()}
+function tick(){timerSec=Math.max(0,timerSec-1);$('timer').textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':'+String(timerSec%60).padStart(2,'0');if(!timerSec){clearInterval(timerHandle);timerHandle=null;alert('专注时间结束！休息一下吧 ☁️')}}
+function startTimer(){if(timerHandle)return;timerSec=Math.max(1,parseInt($('focusmins').value||25))*60;tick();timerHandle=setInterval(tick,1000)}
+function pauseTimer(){clearInterval(timerHandle);timerHandle=null}
+function resetTimer(){pauseTimer();timerSec=Math.max(1,parseInt($('focusmins').value||25))*60;$('timer').textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':00'}
+calendarSelected=today;render();if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'});
+
+// Cloud sync: shared space backend
+const CLOUD_API='/api';
+window.cloudToken=localStorage.getItem('study_space_token')||'';
+window.cloudSpaceId=localStorage.getItem('study_space_space')||'';
+let cloudPolling=null, cloudApplying=false;
+function cloudHeaders(){return {'Content-Type':'application/json','Authorization':'Bearer '+window.cloudToken};}
+async function cloudReq(path, body){
+ const r=await fetch(CLOUD_API+path,{method:body===undefined?'GET':'POST',headers:cloudHeaders(),body:body===undefined?undefined:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({error:'服务器回应无法读取'}));
+ if(!r.ok) throw new Error(j.error||'操作失败');
+ return j;
+}
+function cloudMsg(msg){$('cloudStatus').textContent=msg;}
+function cloudState(){return {events,tasks,counts};}
+function cloudApply(s){
+ if(!s)return;
+ cloudApplying=true;
+ events=Array.isArray(s.events)?s.events:[]; tasks=Array.isArray(s.tasks)?s.tasks:[]; counts=Array.isArray(s.counts)?s.counts:[];
+ localStorage.events=JSON.stringify(events);localStorage.tasks=JSON.stringify(tasks);localStorage.counts=JSON.stringify(counts);
+ render(); if(typeof renderCalendar==='function')renderCalendar();
+ cloudApplying=false;
+}
+async function cloudAuth(mode){
+ const email=$('cloudEmail').value.trim().toLowerCase(),password=$('cloudPassword').value;
+ if(!email||!password){alert('请填写 Email 和密码');return;}
+ if(password.length<8){alert('密码至少需要 8 个字符');return;}
+ try{
+  cloudMsg('处理中…');
+  const r=await fetch(CLOUD_API+'/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error||'登入失败');
+  window.cloudToken=j.token;localStorage.setItem('study_space_token',j.token);
+  await cloudLoadMe();
+ }catch(e){cloudMsg('未登入');alert(e.message);}
+}
+async function cloudLoadMe(){
+ const j=await cloudReq('/me');
+ $('authFields').style.display='none';$('cloudActions').style.display='block';
+ $('cloudWho').textContent='已登入：'+j.email;
+ window.cloudSpaceId=j.spaceId||''; if(window.cloudSpaceId)localStorage.setItem('study_space_space',window.cloudSpaceId);
+ if(!window.cloudSpaceId){
+   const join=confirm('账号还没有加入共享空间。\n按「确定」建立新空间；按「取消」输入别人的邀请码。');
+   if(join) await cloudCreateSpace(); else await cloudJoinSpace();
+ }else{
+   const d=await cloudReq('/data');cloudApply(d.data);$('cloudSpace').textContent='已连接共享空间 ✓';
+ }
+ cloudMsg('已登入');
+ if(cloudPolling)clearInterval(cloudPolling);
+ cloudPolling=setInterval(cloudPull,12000);
+}
+async function cloudCreateSpace(){
+ try{
+  const j=await cloudReq('/space/create',{});
+  window.cloudSpaceId=j.spaceId;localStorage.setItem('study_space_space',j.spaceId);
+  await cloudPush();$('cloudSpace').textContent='共享空间已建立 ✓';cloudMsg('同步中');
+ }catch(e){alert(e.message);}
+}
+async function cloudJoinSpace(){
+ const code=prompt('请输入共享空间邀请码：');if(!code)return;
+ try{const j=await cloudReq('/space/join',{code:code.trim().toUpperCase()});window.cloudSpaceId=j.spaceId;localStorage.setItem('study_space_space',j.spaceId);
+  const d=await cloudReq('/data');cloudApply(d.data);$('cloudSpace').textContent='已加入共享空间 ✓';cloudMsg('同步中');
+ }catch(e){alert(e.message);}
+}
+async function cloudInvite(){
+ try{const j=await cloudReq('/invite/create',{});prompt('请把这个邀请码分享给其他成员（7 天有效）：',j.code);}
+ catch(e){alert(e.message);}
+}
+async function cloudPush(){
+ if(!window.cloudToken||!window.cloudSpaceId||cloudApplying)return;
+ try{await cloudReq('/data',{data:cloudState()});cloudMsg('已同步 ✓');}catch(e){cloudMsg('同步失败');}
+}
+async function cloudPull(){
+ if(!window.cloudToken||!window.cloudSpaceId||cloudApplying)return;
+ try{const j=await cloudReq('/data');if(j.updatedAt && j.updatedAt!==window.cloudLastUpdated){window.cloudLastUpdated=j.updatedAt;cloudApply(j.data);cloudMsg('已同步 ✓');}}catch(e){cloudMsg('连接中断');}
+}
+async function cloudLogout(){
+ if(cloudPolling)clearInterval(cloudPolling);
+ window.cloudToken='';window.cloudSpaceId='';localStorage.removeItem('study_space_token');localStorage.removeItem('study_space_space');
+ $('authFields').style.display='block';$('cloudActions').style.display='none';cloudMsg('尚未登入');
+}
+if(window.cloudToken){cloudLoadMe().catch(()=>cloudLogout());}
+
+</script></body></html>
