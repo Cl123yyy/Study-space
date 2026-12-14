@@ -3,7 +3,7 @@ const uid=()=>crypto.randomUUID();
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const bytes=s=>new TextEncoder().encode(s);
 async function hash(s){return hex(await crypto.subtle.digest('SHA-256',bytes(s)));}
-async function passHash(password,salt){const key=await crypto.subtle.importKey('raw',bytes(password),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(salt),iterations:210000,hash:'SHA-256'},key,256));}
+async function passHash(password,salt){const key=await crypto.subtle.importKey('raw',bytes(password),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(salt),iterations:100000,hash:'SHA-256'},key,256));}
 function code(){return crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();}
 async function body(req){try{return await req.json()}catch{return {}}}
 async function auth(req,env){const t=(req.headers.get('authorization')||'').replace(/^Bearer\s+/i,'');if(!t)return null;const row=await env.DB.prepare('SELECT users.id,users.email,memberships.space_id FROM sessions JOIN users ON users.id=sessions.user_id LEFT JOIN memberships ON memberships.user_id=users.id WHERE sessions.token_hash=? AND sessions.expires_at>?').bind(await hash(t),Date.now()).first();return row||null;}
